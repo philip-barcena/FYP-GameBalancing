@@ -24,39 +24,36 @@ def calculate_balance_score(matchup_win_rates):
     return total_deviation / len(matchup_win_rates)
 
 
-def analyse_match_results(results, character_a, character_b):
-    """Analyse the results of repeated matches."""
+
+def analyse_match_results(results, characters):
+    wins = {character.name: 0 for character in characters}
+    draws = 0
+
+    for result in results:
+        winner = result["winner"]
+
+        if winner == "Draw":
+            draws += 1
+        elif winner in wins:
+            wins[winner] += 1
 
     total_matches = len(results)
 
-    wins_a = sum(
-        1 for result in results
-        if result["winner"] == character_a
-    )
+    win_rates = {
+        name: wins[name] / total_matches if total_matches > 0 else 0
+        for name in wins
+    }
 
-    wins_b = sum(
-        1 for result in results
-        if result["winner"] == character_b
+    balance_score = calculate_balance_score(
+        list(win_rates.values())
     )
-
-    draws = sum(
-        1 for result in results
-        if result["winner"] == "Draw"
-    )
-
-    win_rate_a = calculate_win_rate(wins_a, total_matches)
-    win_rate_b = calculate_win_rate(wins_b, total_matches)
 
     return {
-        "character_a": character_a,
-        "character_b": character_b,
         "total_matches": total_matches,
-        "wins_a": wins_a,
-        "wins_b": wins_b,
+        "wins": wins,
+        "win_rates": win_rates,
         "draws": draws,
-        "win_rate_a": win_rate_a,
-        "win_rate_b": win_rate_b,
-        "balance_score": calculate_balance_score(
-            [win_rate_a, win_rate_b]
-        )
+        "balance_score": balance_score
     }
+
+

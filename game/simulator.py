@@ -2,7 +2,8 @@
 import random
 
 
-def simulate_match(character_a, character_b):
+def simulate_match(character_a, character_b, seed=None):
+    rng = random.Random(seed)
     character_a.reset()
     character_b.reset()
 
@@ -15,7 +16,7 @@ def simulate_match(character_a, character_b):
         # Character A attacks
         damage = max(
             1,
-            character_a.damage + random.randint(-3, 3)
+            character_a.damage + rng.randint(-3, 3)
             - character_b.defence
         )
         character_b.health -= damage
@@ -26,7 +27,7 @@ def simulate_match(character_a, character_b):
         # Character B attacks
         damage = max(
             1,
-            character_b.damage + random.randint(-3, 3)
+            character_b.damage + rng.randint(-3, 3)
             - character_a.defence
         )
         character_a.health -= damage
