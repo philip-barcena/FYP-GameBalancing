@@ -48,10 +48,34 @@ print("\n--- SIMULATION RESULTS ---")
 
 print("Total matches:", analysis["total_matches"])
 
+print("\n--- CHARACTER RESULTS ---")
+
 for character, wins in analysis["wins"].items():
     print(f"{character} wins: {wins}")
+    print(f"{character} overall win rate: {analysis['win_rates'][character]:.2%}")
 
-for character, win_rate in analysis["win_rates"].items():
-    print(f"{character} win rate: {win_rate:.2%}")
+print("\nTotal draws:", analysis["draws"])
 
-print(f"Balance score: {analysis['balance_score']:.4f}")
+print("\n--- MATCHUP ANALYSIS ---")
+
+for name, matchup in analysis["matchups"].items():
+    print(f"\n{name}")
+    print("Matches:", matchup["total_matches"])
+    print(f"{matchup['character_a']} wins:", matchup["wins_a"])
+    print(f"{matchup['character_b']} wins:", matchup["wins_b"])
+    print("Draws:", matchup["draws"])
+
+    if matchup["win_rate_a"] is not None:
+        print(
+            f"{matchup['character_a']} win rate: "
+            f"{matchup['win_rate_a']:.2%}"
+        )
+        print(
+            f"{matchup['character_b']} win rate: "
+            f"{matchup['win_rate_b']:.2%}"
+        )
+    else:
+        print("No decisive matches to calculate win rates.")
+
+print("\nOverall balance score:", f"{analysis['balance_score']:.4f}")
+

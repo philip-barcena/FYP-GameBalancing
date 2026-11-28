@@ -48,5 +48,6 @@ def simulate_match(character_a, character_b, seed=None):
         "character_a": character_a.name,
         "character_b": character_b.name,
         "character_a_health": character_a.health,
-        "character_b_health": character_b.health
+        "character_b_health": character_b.health,
+        "seed": seed
     }
